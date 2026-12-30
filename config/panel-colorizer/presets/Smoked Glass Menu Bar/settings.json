@@ -8,10 +8,10 @@
           "enabled": true,
           "lightnessValue": 0.5,
           "saturationValue": 0.5,
-          "alpha": 0.72,
+          "alpha": 0.78,
           "systemColor": "backgroundColor",
           "systemColorSet": "View",
-          "custom": "#0d1117",
+          "custom": "#242d3d",
           "list": [
             "#ED8796",
             "#A6DA95",
@@ -86,14 +86,14 @@
           }
         },
         "border": {
-          "enabled": false,
-          "customSides": false,
+          "enabled": true,
+          "customSides": true,
           "custom": {
             "widths": {
               "left": 0,
-              "bottom": 3,
               "right": 0,
-              "top": 0
+              "top": 0,
+              "bottom": 1
             },
             "margin": {
               "enabled": false,
@@ -118,10 +118,10 @@
           "color": {
             "lightnessValue": 0.5,
             "saturationValue": 0.5,
-            "alpha": 1,
+            "alpha": 0.22,
             "systemColor": "highlightColor",
             "systemColorSet": "View",
-            "custom": "#ff6c06",
+            "custom": "#ffffff",
             "list": [
               "#ED8796",
               "#A6DA95",
@@ -139,17 +139,17 @@
               "interval": 3000,
               "smoothing": 800
             },
-            "sourceType": 1,
+            "sourceType": 0,
             "enabled": true
           }
         },
         "shadow": {
           "background": {
-            "enabled": false,
+            "enabled": true,
             "color": {
               "lightnessValue": 0.5,
               "saturationValue": 0.5,
-              "alpha": 0.15,
+              "alpha": 0.45,
               "systemColor": "backgroundColor",
               "systemColorSet": "View",
               "custom": "#000000",
@@ -173,9 +173,9 @@
               "sourceType": 0,
               "enabled": true
             },
-            "size": 3,
+            "size": 6,
             "xOffset": 0,
-            "yOffset": 1
+            "yOffset": 2
           },
           "foreground": {
             "enabled": false,

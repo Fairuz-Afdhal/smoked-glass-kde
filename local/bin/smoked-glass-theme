@@ -9,10 +9,14 @@ import sys
 HOME = os.path.expanduser("~")
 APPLETSRC = os.path.join(HOME, ".config/plasma-org.kde.plasma.desktop-appletsrc")
 MENU_PRESET = os.path.join(HOME, ".config/panel-colorizer/presets/Smoked Glass Menu Bar/settings.json")
+MENU_CLEAR_PRESET = os.path.join(HOME, ".config/panel-colorizer/presets/Smoked Glass Menu Bar Clear/settings.json")
 DOCK_PRESET = os.path.join(HOME, ".config/panel-colorizer/presets/Smoked Glass Dock/settings.json")
 TOGGLE_DESKTOP = os.path.join(HOME, ".local/share/applications/smoked-glass-toggle.desktop")
-DARK_WALLPAPER = os.path.join(HOME, ".local/share/wallpapers/SmokedGlassWaveDark.jpg")
-LIGHT_WALLPAPER = "/usr/share/wallpapers/cachyos-wallpapers/north.png"
+STATE_FILE = os.path.join(HOME, ".cache/smoked-glass-last-mode")
+
+# Optional: set these environment variables if you want theme switching to swap wallpapers too.
+DARK_WALLPAPER = os.environ.get("SMOKED_GLASS_DARK_WALLPAPER", "")
+LIGHT_WALLPAPER = os.environ.get("SMOKED_GLASS_LIGHT_WALLPAPER", "")
 
 
 def run(cmd):
@@ -31,22 +35,50 @@ def current_mode():
 
 
 def update_panel_colorizer(is_light: bool):
-    menu_bg = "#f8fafc" if is_light else "#0d1117"
-    menu_alpha = 0.84 if is_light else 0.72
+    menu_bg = "#dce4ef" if is_light else "#242d3d"
+    menu_alpha = 0.82 if is_light else 0.78
+    menu_border = "#0f172a" if is_light else "#ffffff"
+    menu_border_alpha = 0.18 if is_light else 0.22
     dock_bg = "#f8fafc" if is_light else "#0f141d"
-    dock_alpha = 0.78 if is_light else 0.68
+    dock_alpha = 0.66 if is_light else 0.54
     dock_border = "#0f172a" if is_light else "#ffffff"
-    dock_border_alpha = 0.14
+    dock_border_alpha = 0.14 if is_light else 0.18
 
     menu_gs = None
     if os.path.exists(MENU_PRESET):
         with open(MENU_PRESET) as f:
             d = json.load(f)
-        d["globalSettings"]["panel"]["normal"]["backgroundColor"]["custom"] = menu_bg
-        d["globalSettings"]["panel"]["normal"]["backgroundColor"]["alpha"] = menu_alpha
+        pn = d["globalSettings"]["panel"]["normal"]
+        pn["backgroundColor"]["custom"] = menu_bg
+        pn["backgroundColor"]["alpha"] = menu_alpha
+        if "border" in pn:
+            pn["border"]["color"]["custom"] = menu_border
+            pn["border"]["color"]["alpha"] = menu_border_alpha
+        if "shadow" in pn and "background" in pn["shadow"]:
+            pn["shadow"]["background"]["enabled"] = True
+            pn["shadow"]["background"]["size"] = 6
+            pn["shadow"]["background"]["xOffset"] = 0
+            pn["shadow"]["background"]["yOffset"] = 2
+            pn["shadow"]["background"]["color"]["custom"] = "#000000"
+            pn["shadow"]["background"]["color"]["alpha"] = 0.22 if is_light else 0.45
+            pn["shadow"]["background"]["color"]["sourceType"] = 0
         with open(MENU_PRESET, "w") as f:
             json.dump(d, f, indent=2)
         menu_gs = json.dumps(d["globalSettings"], separators=(",", ":"))
+
+    clear_gs = None
+    if os.path.exists(MENU_CLEAR_PRESET):
+        with open(MENU_CLEAR_PRESET) as f:
+            d = json.load(f)
+        cn = d["globalSettings"]["panel"]["normal"]
+        cn["blurBehind"] = False
+        cn["backgroundColor"]["enabled"] = False
+        cn["backgroundColor"]["alpha"] = 0.0
+        cn["border"]["enabled"] = False
+        d["globalSettings"]["widgets"]["normal"]["shadow"]["foreground"]["enabled"] = not is_light
+        with open(MENU_CLEAR_PRESET, "w") as f:
+            json.dump(d, f, indent=2)
+        clear_gs = json.dumps(d["globalSettings"], separators=(",", ":"))
 
     dock_gs = None
     if os.path.exists(DOCK_PRESET):
@@ -67,14 +99,12 @@ def update_panel_colorizer(is_light: bool):
         sections = txt.split("\n\n")
         out_secs = []
         for sec in sections:
-            first = sec.splitlines()[0] if sec.strip() else ""
-            if menu_gs and first in (
-                "[Containments][100][Applets][148][Configuration][General]",
-                "[Containments][123][Applets][125][Configuration][General]",
-            ):
-                sec = re.sub(r"globalSettings=.*", f"globalSettings={menu_gs}", sec)
-            elif dock_gs and first == "[Containments][119][Applets][122][Configuration][General]":
-                sec = re.sub(r"globalSettings=.*", f"globalSettings={dock_gs}", sec)
+            if clear_gs and re.search(r"^lastPreset=.*/Smoked Glass Menu Bar Clear\s*$", sec, flags=re.M):
+                sec = re.sub(r"^globalSettings=.*", f"globalSettings={clear_gs}", sec, flags=re.M)
+            elif menu_gs and re.search(r"^lastPreset=.*/Smoked Glass Menu Bar\s*$", sec, flags=re.M):
+                sec = re.sub(r"^globalSettings=.*", f"globalSettings={menu_gs}", sec, flags=re.M)
+            elif dock_gs and re.search(r"^lastPreset=.*/Smoked Glass Dock\s*$", sec, flags=re.M):
+                sec = re.sub(r"^globalSettings=.*", f"globalSettings={dock_gs}", sec, flags=re.M)
             out_secs.append(sec)
         with open(APPLETSRC, "w") as f:
             f.write("\n\n".join(out_secs))
@@ -97,15 +127,14 @@ def set_gtk_dark(prefer_dark: bool):
 
 
 def update_klassy_opacity(is_light: bool):
-    active_op = "93" if is_light else "72"
-    inactive_op = "96" if is_light else "90"
+    active_op = "78" if is_light else "56"
+    inactive_op = "86" if is_light else "68"
     for group in ("TitleBarOpacity", "Windeco"):
         run(["kwriteconfig6", "--file", "klassy/klassyrc", "--group", group, "--key", "TitleBarOpacityActive", active_op])
         run(["kwriteconfig6", "--file", "klassy/klassyrc", "--group", group, "--key", "TitleBarOpacityInactive", inactive_op])
 
 
 def update_toggle_icon(is_light: bool):
-    # In light mode show Moon (click for Dark); in dark mode show Sun (click for Light)
     icon = "weather-clear-night-symbolic" if is_light else "weather-clear-symbolic"
     if os.path.exists(TOGGLE_DESKTOP):
         with open(TOGGLE_DESKTOP) as f:
@@ -115,14 +144,27 @@ def update_toggle_icon(is_light: bool):
             f.write(txt)
 
 
+def apply_optional_wallpaper(is_light: bool):
+    wp = LIGHT_WALLPAPER if is_light else DARK_WALLPAPER
+    if wp and os.path.exists(wp):
+        run(["plasma-apply-wallpaperimage", wp])
+
+
+def reload_shell():
+    run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
+    run(["qdbus6", "org.kde.KWin", "/Effects", "unloadEffect", "glass"])
+    run(["qdbus6", "org.kde.KWin", "/Effects", "loadEffect", "glass"])
+    run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"])
+    run(["systemctl", "--user", "restart", "plasma-plasmashell.service"])
+
+
 def apply_mode(mode: str):
     is_light = mode == "light"
     color_scheme = "FrostedGlassLight" if is_light else "SmokedGlass"
     plasma_theme = "FrostedGlassLight" if is_light else "SmokedGlassDock"
     icon_theme = "WhiteSur-light" if is_light else "klassy-dark"
-    kwin_tint = "#66F8FAFC" if is_light else "#240D1117"
-    glow_color = "#1E0F172A" if is_light else "#28FFFFFF"
-
+    kwin_tint = "#40F8FAFC" if is_light else "#140D1117"
+    glow_color = "#320F172A" if is_light else "#44FFFFFF"
     lnf = "org.frostedglass.light.desktop" if is_light else "org.smokedglass.desktop"
 
     run(["plasma-apply-colorscheme", color_scheme])
@@ -136,18 +178,8 @@ def apply_mode(mode: str):
     update_klassy_opacity(is_light)
     update_toggle_icon(is_light)
     update_panel_colorizer(is_light)
-    wp = LIGHT_WALLPAPER if is_light else DARK_WALLPAPER
-    if os.path.exists(wp):
-        run(["plasma-apply-wallpaperimage", wp])
-
-    run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "unloadEffect", "glass"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "loadEffect", "glass"])
-    run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"])
-    run(["systemctl", "--user", "restart", "plasma-plasmashell.service"])
-
-
-STATE_FILE = os.path.join(HOME, ".cache/smoked-glass-last-mode")
+    apply_optional_wallpaper(is_light)
+    reload_shell()
 
 
 def sync_extras():
@@ -156,27 +188,21 @@ def sync_extras():
     prev = open(STATE_FILE).read().strip() if os.path.exists(STATE_FILE) else ""
     if mode == prev:
         return
+    os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
     with open(STATE_FILE, "w") as f:
         f.write(mode)
 
     is_light = mode == "light"
-    kwin_tint = "#66F8FAFC" if is_light else "#240D1117"
-    glow_color = "#1E0F172A" if is_light else "#28FFFFFF"
+    kwin_tint = "#40F8FAFC" if is_light else "#140D1117"
+    glow_color = "#320F172A" if is_light else "#44FFFFFF"
 
     run(["kwriteconfig6", "--file", "kwinrc", "--group", "Effect-blurplus", "--key", "TintColor", kwin_tint])
     run(["kwriteconfig6", "--file", "kwinrc", "--group", "Effect-blurplus", "--key", "GlowColor", glow_color])
     set_gtk_dark(not is_light)
     update_klassy_opacity(is_light)
     update_panel_colorizer(is_light)
-    wp = LIGHT_WALLPAPER if is_light else DARK_WALLPAPER
-    if os.path.exists(wp):
-        run(["plasma-apply-wallpaperimage", wp])
-
-    run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "unloadEffect", "glass"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "loadEffect", "glass"])
-    run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"])
-    run(["systemctl", "--user", "restart", "plasma-plasmashell.service"])
+    apply_optional_wallpaper(is_light)
+    reload_shell()
 
 
 def main():
@@ -190,6 +216,7 @@ def main():
         apply_mode("light" if current_mode() == "dark" else "dark")
     elif arg in ("dark", "light"):
         if force or arg != current_mode():
+            os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
             with open(STATE_FILE, "w") as f:
                 f.write(arg)
             apply_mode(arg)

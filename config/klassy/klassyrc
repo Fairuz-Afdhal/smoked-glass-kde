@@ -25,8 +25,8 @@ KlassyDarkIconThemeInherits=WhiteSur-dark
 OpaqueMaximizedTitleBars=false
 OverrideTitleBarOpacityActive=true
 OverrideTitleBarOpacityInactive=true
-TitleBarOpacityActive=72
-TitleBarOpacityInactive=90
+TitleBarOpacityActive=56
+TitleBarOpacityInactive=68
 
 [TitleBarSpacing]
 TitleBarBottomMargin=5
@@ -36,8 +36,8 @@ TitleBarTopMargin=5
 BlurTransparentTitleBars=true
 IconSize=Large
 MatchTitleBarToApplicationColor=true
-TitleBarOpacityActive=72
-TitleBarOpacityInactive=90
+TitleBarOpacityActive=56
+TitleBarOpacityInactive=68
 WindowCornerRadius=12
 WindowOutlineContrastOpacityActive=35
 WindowOutlineContrastOpacityInactive=18

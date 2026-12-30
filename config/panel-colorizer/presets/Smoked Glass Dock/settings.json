@@ -8,7 +8,7 @@
           "enabled": true,
           "lightnessValue": 0.5,
           "saturationValue": 0.5,
-          "alpha": 0.68,
+          "alpha": 0.54,
           "systemColor": "backgroundColor",
           "systemColorSet": "View",
           "custom": "#0f141d",
@@ -118,7 +118,7 @@
           "color": {
             "lightnessValue": 0.5,
             "saturationValue": 0.5,
-            "alpha": 0.14,
+            "alpha": 0.18,
             "systemColor": "highlightColor",
             "systemColorSet": "View",
             "custom": "#ffffff",

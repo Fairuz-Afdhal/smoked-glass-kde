@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Service
+MimeType=application/x-alpm-package;
+Actions=installWithPacman;
+X-KDE-Priority=TopLevel
+
+[Desktop Action installWithPacman]
+Name=Install with pacman
+Icon=system-software-install
+Exec=konsole -e bash -c 'sudo pacman -U "$@"; echo; read -rp "Press Enter to close..."' _ %F

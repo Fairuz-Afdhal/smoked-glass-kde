@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="220" viewBox="0 0 340 220">
+
+  <!-- focus (single macOS dot) -->
+  <rect id="focus-topleft"     x="10"  y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="focus-top"         x="32" y="10"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="focus-topright"    x="36" y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="focus-left"        x="10"  y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="focus-center"      x="32" y="14" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="focus-right"       x="36" y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="focus-bottomleft"  x="10"  y="30" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="focus-bottomright" x="36" y="30" width="22" height="6" fill="none" opacity="0"/>
+  <g id="focus-bottom">
+    <rect x="32" y="30" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="34.0" cy="33.0" r="2.0" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+
+  <!-- normal (single macOS dot) -->
+  <rect id="normal-topleft"     x="75"  y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="normal-top"         x="97" y="10"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="normal-topright"    x="101" y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="normal-left"        x="75"  y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="normal-center"      x="97" y="14" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="normal-right"       x="101" y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="normal-bottomleft"  x="75"  y="30" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="normal-bottomright" x="101" y="30" width="22" height="6" fill="none" opacity="0"/>
+  <g id="normal-bottom">
+    <rect x="97" y="30" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="99.0" cy="33.0" r="2.0" fill="#CBD5E1" fill-opacity="0.55"/>
+  </g>
+
+  <!-- minimized (single macOS dot) -->
+  <rect id="minimized-topleft"     x="140"  y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="minimized-top"         x="162" y="10"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="minimized-topright"    x="166" y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="minimized-left"        x="140"  y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="minimized-center"      x="162" y="14" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="minimized-right"       x="166" y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="minimized-bottomleft"  x="140"  y="30" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="minimized-bottomright" x="166" y="30" width="22" height="6" fill="none" opacity="0"/>
+  <g id="minimized-bottom">
+    <rect x="162" y="30" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="164.0" cy="33.0" r="2.0" fill="#94A3B8" fill-opacity="0.28"/>
+  </g>
+
+  <!-- attention (single macOS dot) -->
+  <rect id="attention-topleft"     x="205"  y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="attention-top"         x="227" y="10"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="attention-topright"    x="231" y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="attention-left"        x="205"  y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="attention-center"      x="227" y="14" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="attention-right"       x="231" y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="attention-bottomleft"  x="205"  y="30" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="attention-bottomright" x="231" y="30" width="22" height="6" fill="none" opacity="0"/>
+  <g id="attention-bottom">
+    <rect x="227" y="30" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="229.0" cy="33.0" r="2.0" fill="#FBBF24" fill-opacity="0.95"/>
+  </g>
+
+  <!-- progress (single macOS dot) -->
+  <rect id="progress-topleft"     x="270"  y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="progress-top"         x="292" y="10"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="progress-topright"    x="296" y="10"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="progress-left"        x="270"  y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="progress-center"      x="292" y="14" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="progress-right"       x="296" y="14" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="progress-bottomleft"  x="270"  y="30" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="progress-bottomright" x="296" y="30" width="22" height="6" fill="none" opacity="0"/>
+  <g id="progress-bottom">
+    <rect x="292" y="30" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="294.0" cy="33.0" r="2.0" fill="#38BDF8" fill-opacity="0.95"/>
+  </g>
+
+  <g id="hover-topleft">
+    <rect x="10" y="60" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 20,60 A 10,10 0 0 0 10,70 L 20,70 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="hover-top" x="20" y="60" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="hover-topright">
+    <rect x="32" y="60" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 32,60 L 32,70 L 42,70 A 10,10 0 0 0 32,60 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="hover-left"   x="10"     y="70" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="hover-center" x="20"   y="70" width="12" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="hover-right"  x="32" y="70" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="hover-bottomleft">
+    <rect x="10" y="82" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 10,82 A 10,10 0 0 0 20,92 L 20,82 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="hover-bottom" x="20" y="82" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="hover-bottomright">
+    <rect x="32" y="82" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 32,82 L 32,92 A 10,10 0 0 0 42,82 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+
+  <!-- north-focus (single macOS dot) -->
+  <rect id="north-focus-topleft"     x="10"  y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-focus-top"         x="32" y="110"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="north-focus-topright"    x="36" y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-focus-left"        x="10"  y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-focus-center"      x="32" y="114" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="north-focus-right"       x="36" y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-focus-bottomleft"  x="10"  y="130" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="north-focus-bottomright" x="36" y="130" width="22" height="6" fill="none" opacity="0"/>
+  <g id="north-focus-bottom">
+    <rect x="32" y="130" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="34.0" cy="133.0" r="2.0" fill="#FFFFFF" fill-opacity="0.95"/>
+  </g>
+
+  <!-- north-normal (single macOS dot) -->
+  <rect id="north-normal-topleft"     x="75"  y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-normal-top"         x="97" y="110"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="north-normal-topright"    x="101" y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-normal-left"        x="75"  y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-normal-center"      x="97" y="114" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="north-normal-right"       x="101" y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-normal-bottomleft"  x="75"  y="130" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="north-normal-bottomright" x="101" y="130" width="22" height="6" fill="none" opacity="0"/>
+  <g id="north-normal-bottom">
+    <rect x="97" y="130" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="99.0" cy="133.0" r="2.0" fill="#CBD5E1" fill-opacity="0.55"/>
+  </g>
+
+  <!-- north-minimized (single macOS dot) -->
+  <rect id="north-minimized-topleft"     x="140"  y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-minimized-top"         x="162" y="110"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="north-minimized-topright"    x="166" y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-minimized-left"        x="140"  y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-minimized-center"      x="162" y="114" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="north-minimized-right"       x="166" y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-minimized-bottomleft"  x="140"  y="130" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="north-minimized-bottomright" x="166" y="130" width="22" height="6" fill="none" opacity="0"/>
+  <g id="north-minimized-bottom">
+    <rect x="162" y="130" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="164.0" cy="133.0" r="2.0" fill="#94A3B8" fill-opacity="0.28"/>
+  </g>
+
+  <!-- north-attention (single macOS dot) -->
+  <rect id="north-attention-topleft"     x="205"  y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-attention-top"         x="227" y="110"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="north-attention-topright"    x="231" y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-attention-left"        x="205"  y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-attention-center"      x="227" y="114" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="north-attention-right"       x="231" y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-attention-bottomleft"  x="205"  y="130" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="north-attention-bottomright" x="231" y="130" width="22" height="6" fill="none" opacity="0"/>
+  <g id="north-attention-bottom">
+    <rect x="227" y="130" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="229.0" cy="133.0" r="2.0" fill="#FBBF24" fill-opacity="0.95"/>
+  </g>
+
+  <!-- north-progress (single macOS dot) -->
+  <rect id="north-progress-topleft"     x="270"  y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-progress-top"         x="292" y="110"  width="4"  height="4" fill="none" opacity="0"/>
+  <rect id="north-progress-topright"    x="296" y="110"  width="22" height="4" fill="none" opacity="0"/>
+  <rect id="north-progress-left"        x="270"  y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-progress-center"      x="292" y="114" width="4"  height="16" fill="none" opacity="0"/>
+  <rect id="north-progress-right"       x="296" y="114" width="22" height="16" fill="none" opacity="0"/>
+  <rect id="north-progress-bottomleft"  x="270"  y="130" width="22" height="6" fill="none" opacity="0"/>
+  <rect id="north-progress-bottomright" x="296" y="130" width="22" height="6" fill="none" opacity="0"/>
+  <g id="north-progress-bottom">
+    <rect x="292" y="130" width="4" height="6" fill="none" opacity="0"/>
+    <circle cx="294.0" cy="133.0" r="2.0" fill="#38BDF8" fill-opacity="0.95"/>
+  </g>
+
+  <g id="north-hover-topleft">
+    <rect x="10" y="160" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 20,160 A 10,10 0 0 0 10,170 L 20,170 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="north-hover-top" x="20" y="160" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="north-hover-topright">
+    <rect x="32" y="160" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 32,160 L 32,170 L 42,170 A 10,10 0 0 0 32,160 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="north-hover-left"   x="10"     y="170" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="north-hover-center" x="20"   y="170" width="12" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="north-hover-right"  x="32" y="170" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="north-hover-bottomleft">
+    <rect x="10" y="182" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 10,182 A 10,10 0 0 0 20,192 L 20,182 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+  <rect id="north-hover-bottom" x="20" y="182" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <g id="north-hover-bottomright">
+    <rect x="32" y="182" width="10" height="10" fill="none" opacity="0"/>
+    <path d="M 32,182 L 32,192 A 10,10 0 0 0 42,182 Z" fill="#ffffff" fill-opacity="0.08"/>
+  </g>
+
+  <!-- Disable tiling so there is strictly ONE dot per open app -->
+  <rect id="hint-stretch-borders"      x="0"   y="0"  width="2" height="2" fill="#00ff00"/>
+  <rect id="normal-hint-top-margin"    x="100" y="70" width="2" height="4" fill="#ff00ff"/>
+  <rect id="normal-hint-bottom-margin" x="110" y="70" width="2" height="7" fill="#ff00ff"/>
+  <rect id="normal-hint-left-margin"   x="120" y="70" width="4" height="2" fill="#ff00ff"/>
+  <rect id="normal-hint-right-margin"  x="130" y="70" width="4" height="2" fill="#ff00ff"/>
+</svg>

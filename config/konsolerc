@@ -1,0 +1,27 @@
+[Desktop Entry]
+DefaultProfile=SmokedGlass.profile
+
+[General]
+ConfigVersion=1
+
+[KonsoleWindow]
+RememberWindowSize=true
+
+[MainWindow][Toolbar mainToolBar]
+Hidden=true
+
+[MainWindow][Toolbar sessionToolbar]
+Hidden=true
+
+[TabBar]
+CloseTabButton=OnEachTab
+CloseTabOnMiddleMouseButton=true
+ExpandTabWidth=false
+NewTabButton=true
+TabBarPosition=Top
+TabBarUseUserStyleSheet=true
+TabBarUserStyleSheetFile=file://$HOME/.config/konsole/smoked-glass-tabs.css
+TabBarVisibility=ShowTabBarWhenNeeded
+
+[UiSettings]
+ColorScheme=SmokedGlass

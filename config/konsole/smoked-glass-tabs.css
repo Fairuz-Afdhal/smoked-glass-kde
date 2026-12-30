@@ -1,0 +1,92 @@
+/* Smoked Glass Konsole Tab Bar — UI/UX Pro Max Right-Side Always-Visible Close */
+
+QTabWidget::pane {
+    border: 0px;
+    background: transparent;
+}
+
+QTabWidget::tab-bar {
+    alignment: left;
+    left: 6px;
+}
+
+QTabBar {
+    background: transparent;
+    qproperty-drawBase: 0;
+}
+
+QTabBar::tab {
+    background: rgba(15, 20, 29, 0.44);
+    color: #94A3B8;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 9px;
+    padding: 6px 10px 6px 14px;
+    margin: 4px 6px 4px 0px;
+    min-width: 118px;
+    max-width: 240px;
+    font-family: "Inter";
+    font-size: 9.5pt;
+    font-weight: 500;
+}
+
+QTabBar::tab:hover:!selected {
+    background: rgba(30, 41, 59, 0.66);
+    color: #E2E8F0;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+QTabBar::tab:selected {
+    background: rgba(30, 41, 59, 0.90);
+    color: #F8FAFC;
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    border-bottom: 2px solid #38BDF8;
+}
+
+/* Right-side always-visible circular Smoked Glass close button */
+QTabBar::close-button {
+    subcontrol-position: right;
+    image: url($HOME/.config/konsole/icons/tab-close.svg);
+    background: transparent;
+    border: none;
+}
+
+QTabBar::close-button:hover {
+    image: url($HOME/.config/konsole/icons/tab-close-hover.svg);
+}
+
+QTabBar::close-button:pressed {
+    image: url($HOME/.config/konsole/icons/tab-close-pressed.svg);
+}
+
+/* Exact 18x18 circular target with clean separation from text and right tab edge */
+QTabBar CloseButton {
+    min-width: 18px;
+    max-width: 18px;
+    min-height: 18px;
+    max-height: 18px;
+    margin-left: 6px;
+    margin-right: 12px;
+    padding: 0px;
+}
+
+QToolButton {
+    background: transparent;
+    color: #CBD5E1;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 4px 6px;
+    margin: 4px 2px;
+    min-width: 18px;
+}
+
+QToolButton::menu-indicator {
+    image: none;
+    width: 0px;
+}
+
+QToolButton:hover {
+    background: rgba(30, 41, 59, 0.70);
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}

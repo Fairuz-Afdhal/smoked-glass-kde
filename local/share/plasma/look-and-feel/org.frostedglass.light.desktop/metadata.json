@@ -1,0 +1,16 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Fairuz"
+            }
+        ],
+        "Description": "Frosted Light Glass: Darkly style, FrostedGlassLight colors, Klassy decorations, WhiteSur-light icons",
+        "Id": "org.frostedglass.light.desktop",
+        "License": "MIT",
+        "Name": "Frosted Glass Light",
+        "Version": "1.0"
+    },
+    "X-Plasma-APIVersion": "2"
+}

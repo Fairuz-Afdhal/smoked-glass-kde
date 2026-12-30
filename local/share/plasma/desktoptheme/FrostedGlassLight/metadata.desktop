@@ -1,0 +1,12 @@
+[Desktop Entry]
+Name=Frosted Glass Light
+Comment=Frosted Light Glass Plasma overlay with macOS dock dots and 14px rounded cards
+
+[Settings]
+FallbackTheme=breeze-light
+
+[ContrastEffect]
+enabled=true
+contrast=0.15
+intensity=1.05
+saturation=1.25

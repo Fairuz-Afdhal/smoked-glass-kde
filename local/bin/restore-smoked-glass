@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Re-applies the Smoked Glass desktop look. Safe to run any time.
+set -u
+
+plasma-apply-colorscheme SmokedGlass
+kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Darkly
+kwriteconfig6 --file kdeglobals --group Icons --key Theme klassy-dark
+plasma-apply-cursortheme Bibata-Modern-Classic
+plasma-apply-desktoptheme SmokedGlassDock
+
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key library org.kde.klassy
+kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key theme Klassy
+klassy-settings -w "Smoked Glass" >/dev/null
+
+for f in "$HOME/.config/gtk-3.0/settings.ini" "$HOME/.config/gtk-4.0/settings.ini"; do
+  [ -f "$f" ] || continue
+  sed -i \
+    -e 's/^gtk-icon-theme-name=.*/gtk-icon-theme-name=klassy-dark/' \
+    -e 's/^gtk-cursor-theme-name=.*/gtk-cursor-theme-name=Bibata-Modern-Classic/' \
+    -e 's/^gtk-font-name=.*/gtk-font-name=Inter,  10/' "$f"
+done
+
+# Any automatic light/dark switch or Global Theme apply now lands on this theme.
+kwriteconfig6 --file kdeglobals --group KDE --key LookAndFeelPackage org.smokedglass.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key AutomaticLookAndFeel false
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultLightLookAndFeel org.frostedglass.light.desktop
+kwriteconfig6 --file kdeglobals --group KDE --key DefaultDarkLookAndFeel org.smokedglass.desktop
+
+dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0
+dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:4 int32:0
+qdbus6 org.kde.KWin /KWin reconfigure
+echo "Smoked Glass restored."

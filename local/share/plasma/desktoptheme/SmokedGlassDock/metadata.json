@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Fairuz"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Dark Smoked Glass Plasma theme with clean macOS-style dot indicators on the dock.",
+        "EnabledByDefault": true,
+        "Id": "SmokedGlassDock",
+        "License": "MIT",
+        "Name": "Smoked Glass Dock",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

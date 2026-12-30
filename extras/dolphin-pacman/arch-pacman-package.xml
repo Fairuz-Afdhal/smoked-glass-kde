@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-alpm-package">
+    <comment>Arch Linux Package</comment>
+    <sub-class-of type="application/x-zstd-compressed-tar"/>
+    <icon name="package-x-generic"/>
+    <glob weight="80" pattern="*.pkg.tar.zst"/>
+    <glob weight="80" pattern="*.pkg.tar.xz"/>
+    <glob weight="80" pattern="*.pkg.tar.gz"/>
+    <glob weight="80" pattern="*.pacman"/>
+  </mime-type>
+</mime-info>

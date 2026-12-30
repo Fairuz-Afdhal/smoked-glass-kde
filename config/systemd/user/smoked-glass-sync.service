@@ -1,0 +1,6 @@
+[Unit]
+Description=Sync KWin glass tint and Panel Colorizer with KDE Light/Dark mode
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/smoked-glass-theme sync

@@ -1,0 +1,8 @@
+[Unit]
+Description=Watch KDE color scheme changes for Smoked Glass Light/Dark sync
+
+[Path]
+PathChanged=%h/.config/kdeglobals
+
+[Install]
+WantedBy=default.target

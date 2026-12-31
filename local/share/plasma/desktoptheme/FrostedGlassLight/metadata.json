@@ -1,0 +1,17 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Fairuz"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Frosted Light Glass Plasma theme with macOS-style dock dots and 14px rounded cards.",
+        "EnabledByDefault": true,
+        "Id": "FrostedGlassLight",
+        "License": "MIT",
+        "Name": "Frosted Glass Light",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "5.0"
+}

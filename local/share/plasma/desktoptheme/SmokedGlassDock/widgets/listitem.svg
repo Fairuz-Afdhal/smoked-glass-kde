@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="80" viewBox="0 0 220 80">
+  <rect id="hint-stretch-borders" x="2" y="2" width="2" height="2" fill="#00ff00"/>
+  <g id="normal-topleft">
+  </g>
+  <g id="normal-topright">
+  </g>
+  <g id="normal-bottomleft">
+  </g>
+  <g id="normal-bottomright">
+  </g>
+  <g id="normal-top">
+  </g>
+  <g id="normal-bottom">
+  </g>
+  <g id="normal-left">
+  </g>
+  <g id="normal-right">
+  </g>
+  <rect id="normal-center" x="20" y="20" width="14" height="14" fill="none"/>
+  <rect id="normal-hint-top-margin" x="10" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="normal-hint-bottom-margin" x="16" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="normal-hint-left-margin" x="22" y="50" width="8" height="2" fill="#ff00ff"/>
+  <rect id="normal-hint-right-margin" x="34" y="50" width="8" height="2" fill="#ff00ff"/>
+  <g id="hover-topleft">
+    <path d="M 60.0000,20.0000 C 60.0000,14.4772 64.4772,10.0000 70.0000,10.0000 L 70.0000,20.0000 Z" fill="#FFFFFF" fill-opacity="0.070"/>
+    <path d="M 60.0000,20.0000 C 60.0000,14.4772 64.4772,10.0000 70.0000,10.0000 L 70.0000,11.0000 C 65.0294,11.0000 61.0000,15.0294 61.0000,20.0000 Z" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-topright">
+    <path d="M 94.0000,20.0000 C 94.0000,14.4772 89.5228,10.0000 84.0000,10.0000 L 84.0000,20.0000 Z" fill="#FFFFFF" fill-opacity="0.070"/>
+    <path d="M 94.0000,20.0000 C 94.0000,14.4772 89.5228,10.0000 84.0000,10.0000 L 84.0000,11.0000 C 88.9706,11.0000 93.0000,15.0294 93.0000,20.0000 Z" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-bottomleft">
+    <path d="M 60.0000,34.0000 C 60.0000,39.5228 64.4772,44.0000 70.0000,44.0000 L 70.0000,34.0000 Z" fill="#FFFFFF" fill-opacity="0.070"/>
+    <path d="M 60.0000,34.0000 C 60.0000,39.5228 64.4772,44.0000 70.0000,44.0000 L 70.0000,43.0000 C 65.0294,43.0000 61.0000,38.9706 61.0000,34.0000 Z" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-bottomright">
+    <path d="M 94.0000,34.0000 C 94.0000,39.5228 89.5228,44.0000 84.0000,44.0000 L 84.0000,34.0000 Z" fill="#FFFFFF" fill-opacity="0.070"/>
+    <path d="M 94.0000,34.0000 C 94.0000,39.5228 89.5228,44.0000 84.0000,44.0000 L 84.0000,43.0000 C 88.9706,43.0000 93.0000,38.9706 93.0000,34.0000 Z" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-top">
+    <rect x="70" y="10" width="14" height="10" fill="#FFFFFF" fill-opacity="0.070"/>
+    <rect x="70" y="10" width="14" height="1" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-bottom">
+    <rect x="70" y="34" width="14" height="10" fill="#FFFFFF" fill-opacity="0.070"/>
+    <rect x="70" y="43" width="14" height="1" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-left">
+    <rect x="60" y="20" width="10" height="14" fill="#FFFFFF" fill-opacity="0.070"/>
+    <rect x="60" y="20" width="1" height="14" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <g id="hover-right">
+    <rect x="84" y="20" width="10" height="14" fill="#FFFFFF" fill-opacity="0.070"/>
+    <rect x="93" y="20" width="1" height="14" fill="#FFFFFF" fill-opacity="0.110"/>
+  </g>
+  <rect id="hover-center" x="70" y="20" width="14" height="14" fill="#FFFFFF" fill-opacity="0.070"/>
+  <rect id="hover-hint-top-margin" x="60" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="hover-hint-bottom-margin" x="66" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="hover-hint-left-margin" x="72" y="50" width="8" height="2" fill="#ff00ff"/>
+  <rect id="hover-hint-right-margin" x="84" y="50" width="8" height="2" fill="#ff00ff"/>
+  <g id="pressed-topleft">
+    <path d="M 110.0000,20.0000 C 110.0000,14.4772 114.4772,10.0000 120.0000,10.0000 L 120.0000,20.0000 Z" fill="#38BDF8" fill-opacity="0.180"/>
+    <path d="M 110.0000,20.0000 C 110.0000,14.4772 114.4772,10.0000 120.0000,10.0000 L 120.0000,11.0000 C 115.0294,11.0000 111.0000,15.0294 111.0000,20.0000 Z" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-topright">
+    <path d="M 144.0000,20.0000 C 144.0000,14.4772 139.5228,10.0000 134.0000,10.0000 L 134.0000,20.0000 Z" fill="#38BDF8" fill-opacity="0.180"/>
+    <path d="M 144.0000,20.0000 C 144.0000,14.4772 139.5228,10.0000 134.0000,10.0000 L 134.0000,11.0000 C 138.9706,11.0000 143.0000,15.0294 143.0000,20.0000 Z" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-bottomleft">
+    <path d="M 110.0000,34.0000 C 110.0000,39.5228 114.4772,44.0000 120.0000,44.0000 L 120.0000,34.0000 Z" fill="#38BDF8" fill-opacity="0.180"/>
+    <path d="M 110.0000,34.0000 C 110.0000,39.5228 114.4772,44.0000 120.0000,44.0000 L 120.0000,43.0000 C 115.0294,43.0000 111.0000,38.9706 111.0000,34.0000 Z" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-bottomright">
+    <path d="M 144.0000,34.0000 C 144.0000,39.5228 139.5228,44.0000 134.0000,44.0000 L 134.0000,34.0000 Z" fill="#38BDF8" fill-opacity="0.180"/>
+    <path d="M 144.0000,34.0000 C 144.0000,39.5228 139.5228,44.0000 134.0000,44.0000 L 134.0000,43.0000 C 138.9706,43.0000 143.0000,38.9706 143.0000,34.0000 Z" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-top">
+    <rect x="120" y="10" width="14" height="10" fill="#38BDF8" fill-opacity="0.180"/>
+    <rect x="120" y="10" width="14" height="1" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-bottom">
+    <rect x="120" y="34" width="14" height="10" fill="#38BDF8" fill-opacity="0.180"/>
+    <rect x="120" y="43" width="14" height="1" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-left">
+    <rect x="110" y="20" width="10" height="14" fill="#38BDF8" fill-opacity="0.180"/>
+    <rect x="110" y="20" width="1" height="14" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <g id="pressed-right">
+    <rect x="134" y="20" width="10" height="14" fill="#38BDF8" fill-opacity="0.180"/>
+    <rect x="143" y="20" width="1" height="14" fill="#38BDF8" fill-opacity="0.420"/>
+  </g>
+  <rect id="pressed-center" x="120" y="20" width="14" height="14" fill="#38BDF8" fill-opacity="0.180"/>
+  <rect id="pressed-hint-top-margin" x="110" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="pressed-hint-bottom-margin" x="116" y="50" width="2" height="5" fill="#ff00ff"/>
+  <rect id="pressed-hint-left-margin" x="122" y="50" width="8" height="2" fill="#ff00ff"/>
+  <rect id="pressed-hint-right-margin" x="134" y="50" width="8" height="2" fill="#ff00ff"/>
+  <g id="section-topleft">
+  </g>
+  <g id="section-topright">
+  </g>
+  <g id="section-bottomleft">
+  </g>
+  <g id="section-bottomright">
+  </g>
+  <g id="section-top">
+  </g>
+  <g id="section-bottom">
+  </g>
+  <g id="section-left">
+  </g>
+  <g id="section-right">
+  </g>
+  <rect id="section-center" x="170" y="20" width="14" height="14" fill="none"/>
+  <rect id="section-hint-top-margin" x="160" y="50" width="2" height="4" fill="#ff00ff"/>
+  <rect id="section-hint-bottom-margin" x="166" y="50" width="2" height="4" fill="#ff00ff"/>
+  <rect id="section-hint-left-margin" x="172" y="50" width="8" height="2" fill="#ff00ff"/>
+  <rect id="section-hint-right-margin" x="184" y="50" width="8" height="2" fill="#ff00ff"/>
+</svg>

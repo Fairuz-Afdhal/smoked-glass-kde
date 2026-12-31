@@ -34,6 +34,62 @@ def current_mode():
         return "dark"
 
 
+def reload_panels_dbus():
+    """Push updated presets live to Panel Colorizer over D-Bus without restarting plasmashell."""
+    try:
+        services = [
+            line.strip()
+            for line in subprocess.check_output(["qdbus6"], text=True).splitlines()
+            if line.strip().startswith("luisbocanegra.panel.colorizer.")
+        ]
+    except Exception:
+        return False
+    if not services:
+        return False
+
+    preset_map = {}
+    if os.path.exists(APPLETSRC):
+        with open(APPLETSRC) as f:
+            for sec in f.read().split("\n\n"):
+                lines = sec.splitlines()
+                if not lines:
+                    continue
+                m = re.match(r"^\[Containments\]\[(\d+)\]\[Applets\]\[(\d+)\]\[Configuration\]\[General\]$", lines[0])
+                if not m:
+                    continue
+                lp = ""
+                for ln in lines[1:]:
+                    if ln.startswith("lastPreset="):
+                        lp = ln.split("=", 1)[1].strip()
+                        break
+                preset_map[(m.group(1), m.group(2))] = lp
+
+    procs = []
+    for svc in services:
+        m = re.search(r"\.c(\d+)\.w(\d+)$", svc)
+        if not m:
+            continue
+        cur = preset_map.get((m.group(1), m.group(2)), "")
+        if not cur:
+            continue
+        base = re.sub(r"(/\.)+$", "", cur.rstrip("/"))
+        if not os.path.isfile(os.path.join(base, "settings.json")):
+            continue
+        try:
+            dbus_cur = subprocess.check_output(["qdbus6", svc, "/preset", "preset", ""], text=True).strip()
+        except Exception:
+            dbus_cur = ""
+        p1, p2 = f"{base}/.", f"{base}/./."
+        target = p2 if (dbus_cur == p1 or cur == p1) else p1
+        procs.append(subprocess.Popen(
+            ["qdbus6", svc, "/preset", "preset", target],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        ))
+    for p in procs:
+        p.wait()
+    return bool(procs)
+
+
 def update_panel_colorizer(is_light: bool):
     menu_bg = "#dce4ef" if is_light else "#242d3d"
     menu_alpha = 0.82 if is_light else 0.78
@@ -44,7 +100,6 @@ def update_panel_colorizer(is_light: bool):
     dock_border = "#0f172a" if is_light else "#ffffff"
     dock_border_alpha = 0.14 if is_light else 0.18
 
-    menu_gs = None
     if os.path.exists(MENU_PRESET):
         with open(MENU_PRESET) as f:
             d = json.load(f)
@@ -64,9 +119,7 @@ def update_panel_colorizer(is_light: bool):
             pn["shadow"]["background"]["color"]["sourceType"] = 0
         with open(MENU_PRESET, "w") as f:
             json.dump(d, f, indent=2)
-        menu_gs = json.dumps(d["globalSettings"], separators=(",", ":"))
 
-    clear_gs = None
     if os.path.exists(MENU_CLEAR_PRESET):
         with open(MENU_CLEAR_PRESET) as f:
             d = json.load(f)
@@ -90,9 +143,7 @@ def update_panel_colorizer(is_light: bool):
         d["globalSettings"]["widgets"]["normal"]["shadow"]["foreground"]["enabled"] = not is_light
         with open(MENU_CLEAR_PRESET, "w") as f:
             json.dump(d, f, indent=2)
-        clear_gs = json.dumps(d["globalSettings"], separators=(",", ":"))
 
-    dock_gs = None
     if os.path.exists(DOCK_PRESET):
         with open(DOCK_PRESET) as f:
             d = json.load(f)
@@ -103,23 +154,8 @@ def update_panel_colorizer(is_light: bool):
             d["globalSettings"]["panel"]["normal"]["border"]["color"]["alpha"] = dock_border_alpha
         with open(DOCK_PRESET, "w") as f:
             json.dump(d, f, indent=2)
-        dock_gs = json.dumps(d["globalSettings"], separators=(",", ":"))
 
-    if os.path.exists(APPLETSRC):
-        with open(APPLETSRC) as f:
-            txt = f.read()
-        sections = txt.split("\n\n")
-        out_secs = []
-        for sec in sections:
-            if clear_gs and re.search(r"^lastPreset=.*/Smoked Glass Menu Bar Clear\s*$", sec, flags=re.M):
-                sec = re.sub(r"^globalSettings=.*", f"globalSettings={clear_gs}", sec, flags=re.M)
-            elif menu_gs and re.search(r"^lastPreset=.*/Smoked Glass Menu Bar\s*$", sec, flags=re.M):
-                sec = re.sub(r"^globalSettings=.*", f"globalSettings={menu_gs}", sec, flags=re.M)
-            elif dock_gs and re.search(r"^lastPreset=.*/Smoked Glass Dock\s*$", sec, flags=re.M):
-                sec = re.sub(r"^globalSettings=.*", f"globalSettings={dock_gs}", sec, flags=re.M)
-            out_secs.append(sec)
-        with open(APPLETSRC, "w") as f:
-            f.write("\n\n".join(out_secs))
+    return reload_panels_dbus()
 
 
 def set_gtk_dark(prefer_dark: bool):
@@ -156,18 +192,23 @@ def update_toggle_icon(is_light: bool):
             f.write(txt)
 
 
-def apply_optional_wallpaper(is_light: bool):
+def apply_optional_wallpaper_async(is_light: bool):
     wp = LIGHT_WALLPAPER if is_light else DARK_WALLPAPER
     if wp and os.path.exists(wp):
-        run(["plasma-apply-wallpaperimage", wp])
+        return subprocess.Popen(["plasma-apply-wallpaperimage", wp], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return None
 
 
-def reload_shell():
-    run(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "unloadEffect", "glass"])
-    run(["qdbus6", "org.kde.KWin", "/Effects", "loadEffect", "glass"])
-    run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"])
-    run(["systemctl", "--user", "restart", "plasma-plasmashell.service"])
+def reload_live(is_light: bool):
+    wp_proc = apply_optional_wallpaper_async(is_light)
+    kwin_proc = subprocess.Popen(["qdbus6", "org.kde.KWin", "/KWin", "reconfigure"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    reloaded = update_panel_colorizer(is_light)
+    kwin_proc.wait()
+    if wp_proc:
+        wp_proc.wait()
+    if not reloaded:
+        run(["systemctl", "--user", "reset-failed", "plasma-plasmashell.service"])
+        run(["systemctl", "--user", "restart", "plasma-plasmashell.service"])
 
 
 def apply_mode(mode: str):
@@ -189,9 +230,7 @@ def apply_mode(mode: str):
     set_gtk_dark(not is_light)
     update_klassy_opacity(is_light)
     update_toggle_icon(is_light)
-    update_panel_colorizer(is_light)
-    apply_optional_wallpaper(is_light)
-    reload_shell()
+    reload_live(is_light)
 
 
 def sync_extras():
@@ -212,9 +251,7 @@ def sync_extras():
     run(["kwriteconfig6", "--file", "kwinrc", "--group", "Effect-blurplus", "--key", "GlowColor", glow_color])
     set_gtk_dark(not is_light)
     update_klassy_opacity(is_light)
-    update_panel_colorizer(is_light)
-    apply_optional_wallpaper(is_light)
-    reload_shell()
+    reload_live(is_light)
 
 
 def main():

@@ -69,7 +69,7 @@ smoked-glass-theme status
 A few details to keep in mind:
 
 - `install.sh` keeps your current shell in `SmokedGlass.profile` if `/usr/bin/fish` is not installed.
-- Switching between Dark and Light mode restarts `plasma-plasmashell.service` so Panel Colorizer picks up the new tint, which causes panels to blink for about two seconds.
+- Theme switching pushes updated Panel Colorizer presets live over D-Bus without restarting `plasmashell` (falling back to a shell restart only if Panel Colorizer's D-Bus service is disabled).
 - Wallpapers are not included or changed by default. To swap wallpapers automatically on theme change, export `SMOKED_GLASS_DARK_WALLPAPER` and `SMOKED_GLASS_LIGHT_WALLPAPER` in your environment.
 
 ## Credits

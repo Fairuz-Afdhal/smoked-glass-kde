@@ -73,24 +73,24 @@
 
   <g id="hover-topleft">
     <rect x="10" y="60" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 20,60 A 10,10 0 0 0 10,70 L 20,70 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 20,60 A 10,10 0 0 0 10,70 L 20,70 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="hover-top" x="20" y="60" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="hover-top" x="20" y="60" width="12" height="10" fill="#ffffff" fill-opacity="0"/>
   <g id="hover-topright">
     <rect x="32" y="60" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 32,60 L 32,70 L 42,70 A 10,10 0 0 0 32,60 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 32,60 L 32,70 L 42,70 A 10,10 0 0 0 32,60 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="hover-left"   x="10"     y="70" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
-  <rect id="hover-center" x="20"   y="70" width="12" height="12" fill="#ffffff" fill-opacity="0.08"/>
-  <rect id="hover-right"  x="32" y="70" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="hover-left"   x="10"     y="70" width="10" height="12" fill="#ffffff" fill-opacity="0"/>
+  <rect id="hover-center" x="20"   y="70" width="12" height="12" fill="#ffffff" fill-opacity="0"/>
+  <rect id="hover-right"  x="32" y="70" width="10" height="12" fill="#ffffff" fill-opacity="0"/>
   <g id="hover-bottomleft">
     <rect x="10" y="82" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 10,82 A 10,10 0 0 0 20,92 L 20,82 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 10,82 A 10,10 0 0 0 20,92 L 20,82 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="hover-bottom" x="20" y="82" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="hover-bottom" x="20" y="82" width="12" height="10" fill="#ffffff" fill-opacity="0"/>
   <g id="hover-bottomright">
     <rect x="32" y="82" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 32,82 L 32,92 A 10,10 0 0 0 42,82 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 32,82 L 32,92 A 10,10 0 0 0 42,82 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
 
   <!-- north-focus (single macOS dot) -->
@@ -165,24 +165,24 @@
 
   <g id="north-hover-topleft">
     <rect x="10" y="160" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 20,160 A 10,10 0 0 0 10,170 L 20,170 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 20,160 A 10,10 0 0 0 10,170 L 20,170 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="north-hover-top" x="20" y="160" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="north-hover-top" x="20" y="160" width="12" height="10" fill="#ffffff" fill-opacity="0"/>
   <g id="north-hover-topright">
     <rect x="32" y="160" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 32,160 L 32,170 L 42,170 A 10,10 0 0 0 32,160 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 32,160 L 32,170 L 42,170 A 10,10 0 0 0 32,160 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="north-hover-left"   x="10"     y="170" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
-  <rect id="north-hover-center" x="20"   y="170" width="12" height="12" fill="#ffffff" fill-opacity="0.08"/>
-  <rect id="north-hover-right"  x="32" y="170" width="10" height="12" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="north-hover-left"   x="10"     y="170" width="10" height="12" fill="#ffffff" fill-opacity="0"/>
+  <rect id="north-hover-center" x="20"   y="170" width="12" height="12" fill="#ffffff" fill-opacity="0"/>
+  <rect id="north-hover-right"  x="32" y="170" width="10" height="12" fill="#ffffff" fill-opacity="0"/>
   <g id="north-hover-bottomleft">
     <rect x="10" y="182" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 10,182 A 10,10 0 0 0 20,192 L 20,182 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 10,182 A 10,10 0 0 0 20,192 L 20,182 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
-  <rect id="north-hover-bottom" x="20" y="182" width="12" height="10" fill="#ffffff" fill-opacity="0.08"/>
+  <rect id="north-hover-bottom" x="20" y="182" width="12" height="10" fill="#ffffff" fill-opacity="0"/>
   <g id="north-hover-bottomright">
     <rect x="32" y="182" width="10" height="10" fill="none" opacity="0"/>
-    <path d="M 32,182 L 32,192 A 10,10 0 0 0 42,182 Z" fill="#ffffff" fill-opacity="0.08"/>
+    <path d="M 32,182 L 32,192 A 10,10 0 0 0 42,182 Z" fill="#ffffff" fill-opacity="0"/>
   </g>
 
   <!-- Disable tiling so there is strictly ONE dot per open app -->

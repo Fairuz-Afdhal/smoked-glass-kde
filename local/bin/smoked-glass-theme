@@ -71,10 +71,22 @@ def update_panel_colorizer(is_light: bool):
         with open(MENU_CLEAR_PRESET) as f:
             d = json.load(f)
         cn = d["globalSettings"]["panel"]["normal"]
-        cn["blurBehind"] = False
-        cn["backgroundColor"]["enabled"] = False
-        cn["backgroundColor"]["alpha"] = 0.0
-        cn["border"]["enabled"] = False
+        if is_light:
+            cn["blurBehind"] = True
+            cn["backgroundColor"]["enabled"] = True
+            cn["backgroundColor"]["custom"] = "#f8fafc"
+            cn["backgroundColor"]["alpha"] = 0.68
+            cn["border"]["enabled"] = True
+            cn["border"]["customSides"] = True
+            cn["border"]["custom"]["widths"] = {"left": 0, "right": 0, "top": 0, "bottom": 1}
+            cn["border"]["color"]["custom"] = "#0f172a"
+            cn["border"]["color"]["alpha"] = 0.10
+            cn["border"]["color"]["sourceType"] = 0
+        else:
+            cn["blurBehind"] = False
+            cn["backgroundColor"]["enabled"] = False
+            cn["backgroundColor"]["alpha"] = 0.0
+            cn["border"]["enabled"] = False
         d["globalSettings"]["widgets"]["normal"]["shadow"]["foreground"]["enabled"] = not is_light
         with open(MENU_CLEAR_PRESET, "w") as f:
             json.dump(d, f, indent=2)

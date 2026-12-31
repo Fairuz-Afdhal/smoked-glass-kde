@@ -49,7 +49,7 @@ if [[ "$ASSUME_YES" != true && -t 0 ]]; then
 fi
 
 # Stop and remove Dark/Light sync watcher
-if command -v systemctl >/dev/null 2>&1; then
+if [[ "$NO_APPLY" == false ]] && command -v systemctl >/dev/null 2>&1; then
   systemctl --user disable --now smoked-glass-sync.path >/dev/null 2>&1 || true
   systemctl --user stop smoked-glass-sync.service >/dev/null 2>&1 || true
 fi
@@ -57,7 +57,7 @@ rm -f \
   "$HOME/.config/systemd/user/smoked-glass-sync.path" \
   "$HOME/.config/systemd/user/smoked-glass-sync.service" \
   "$HOME/.cache/smoked-glass-last-mode"
-if command -v systemctl >/dev/null 2>&1; then
+if [[ "$NO_APPLY" == false ]] && command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload >/dev/null 2>&1 || true
 fi
 

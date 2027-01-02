@@ -1,3 +1,10 @@
+[Desktops]
+Name_1=Main
+Name_2=Work
+Name_3=Media
+Number=3
+Rows=1
+
 [EdgeBarrier]
 EdgeBarrier=0
 
@@ -70,6 +77,10 @@ OutRotationAngle=0
 [Effect-magiclamp]
 AnimationDuration=690
 
+[Effect-slide]
+HorizontalGap=40
+SlideBackground=true
+
 [Plugins]
 blurEnabled=false
 glassEnabled=true
@@ -77,7 +88,14 @@ glideEnabled=true
 kwin4_effect_geometry_changeEnabled=true
 magiclampEnabled=true
 scaleEnabled=false
+slideEnabled=true
 squashEnabled=false
+
+[TabBox]
+LayoutName=big_icons
+
+[Windows]
+RollOverDesktops=false
 
 [org.kde.kdecoration2]
 BorderSize=Normal

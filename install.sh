@@ -106,10 +106,15 @@ merge_kwinrc() {
 install_core() {
   echo "Backing up existing configs to $BACKUP_DIR ..."
   backup_path "$HOME/.config/darklyrc"
+  backup_path "$HOME/.config/gtk-3.0/gtk.css"
+  backup_path "$HOME/.config/gtk-4.0/gtk.css"
   backup_path "$HOME/.config/klassy"
   backup_path "$HOME/.config/konsole"
   backup_path "$HOME/.config/konsolerc"
+  backup_path "$HOME/.config/krunnerrc"
+  backup_path "$HOME/.config/ksplashrc"
   backup_path "$HOME/.config/kwinrc"
+  backup_path "$HOME/.config/plasmanotifyrc"
   backup_path "$HOME/.config/panel-colorizer/presets/Smoked Glass Dock"
   backup_path "$HOME/.config/panel-colorizer/presets/Smoked Glass Menu Bar"
   backup_path "$HOME/.config/panel-colorizer/presets/Smoked Glass Menu Bar Clear"
@@ -131,7 +136,8 @@ install_core() {
 
   cp "$REPO_DIR/local/bin/smoked-glass-theme" "$HOME/.local/bin/smoked-glass-theme"
   cp "$REPO_DIR/local/bin/restore-smoked-glass" "$HOME/.local/bin/restore-smoked-glass"
-  chmod +x "$HOME/.local/bin/smoked-glass-theme" "$HOME/.local/bin/restore-smoked-glass"
+  cp "$REPO_DIR/local/bin/smoked-glass-fetch" "$HOME/.local/bin/smoked-glass-fetch"
+  chmod +x "$HOME/.local/bin/smoked-glass-theme" "$HOME/.local/bin/restore-smoked-glass" "$HOME/.local/bin/smoked-glass-fetch"
 
   cp "$REPO_DIR/local/share/color-schemes/"*.colors "$HOME/.local/share/color-schemes/"
   cp "$REPO_DIR/local/share/konsole/"* "$HOME/.local/share/konsole/"
@@ -159,8 +165,29 @@ install_core() {
 
   if command -v kwriteconfig6 >/dev/null 2>&1; then
     merge_kwinrc
+    kwriteconfig6 --file plasmanotifyrc --group Notifications --key PopupPosition TopRight
+    kwriteconfig6 --file ksplashrc --group KSplash --key Engine none
+    kwriteconfig6 --file ksplashrc --group KSplash --key Theme None
+    kwriteconfig6 --file krunnerrc --group General --key FreeFloating true
+    kwriteconfig6 --file krunnerrc --group General --key RetainPriorSearch false
+    kwriteconfig6 --file krunnerrc --group General --key ActivateWhenTypingOnDesktop true
   else
-    echo "Skipping kwinrc merge (kwriteconfig6 not found)."
+    echo "Skipping kwinrc/shell config merge (kwriteconfig6 not found)."
+  fi
+
+  # Sync GTK3/GTK4 window decoration imports for Klassy titlebar buttons
+  for gtkver in gtk-3.0 gtk-4.0; do
+    mkdir -p "$HOME/.config/$gtkver"
+    local css="$HOME/.config/$gtkver/gtk.css"
+    touch "$css"
+    grep -Fq "window_decorations.css" "$css" || printf "\n@import 'window_decorations.css';\n" >> "$css"
+  done
+  if [[ -d "$HOME/.config/gtk-3.0/assets" ]]; then
+    if [[ ! -e "$HOME/.config/gtk-4.0/assets" ]]; then
+      ln -s ../gtk-3.0/assets "$HOME/.config/gtk-4.0/assets"
+    elif [[ -d "$HOME/.config/gtk-4.0/assets" && ! -L "$HOME/.config/gtk-4.0/assets" && -z "$(ls -A "$HOME/.config/gtk-4.0/assets")" ]]; then
+      rmdir "$HOME/.config/gtk-4.0/assets" && ln -s ../gtk-3.0/assets "$HOME/.config/gtk-4.0/assets"
+    fi
   fi
 
   cp "$REPO_DIR/config/systemd/user/smoked-glass-sync.path" "$HOME/.config/systemd/user/"

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40">
+  <rect id="hint-bar-size" x="62" y="10" width="8" height="8" fill="#00ff00"/>
+  <rect id="hint-tile-center" x="62" y="22" width="4" height="4" fill="#00ff00"/>
+
+  <!-- Inactive track (8px full pill, 14% slate on frosted light glass) -->
+  <g id="bar-inactive-topleft">
+    <rect x="10" y="10" width="4" height="3" fill="none"/>
+    <path d="M 10.1270,13.0000 A 4,4 0 0 1 14.0000,10.0000 L 14.0000,13.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-top">
+    <rect x="14" y="10" width="4" height="3" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-topright">
+    <rect x="18" y="10" width="4" height="3" fill="none"/>
+    <path d="M 18.0000,10.0000 A 4,4 0 0 1 21.8730,13.0000 L 18.0000,13.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-left">
+    <rect x="10" y="13" width="4" height="2" fill="none"/>
+    <path d="M 10.1270,13.0000 A 4,4 0 0 0 10.1270,15.0000 L 14.0000,15.0000 L 14.0000,13.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <rect id="bar-inactive-center" x="14" y="13" width="4" height="2" fill="#0F172A" fill-opacity="0.14"/>
+  <g id="bar-inactive-right">
+    <rect x="18" y="13" width="4" height="2" fill="none"/>
+    <path d="M 18.0000,13.0000 L 21.8730,13.0000 A 4,4 0 0 1 21.8730,15.0000 L 18.0000,15.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-bottomleft">
+    <rect x="10" y="15" width="4" height="3" fill="none"/>
+    <path d="M 14.0000,18.0000 A 4,4 0 0 1 10.1270,15.0000 L 14.0000,15.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-bottom">
+    <rect x="14" y="15" width="4" height="3" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+  <g id="bar-inactive-bottomright">
+    <rect x="18" y="15" width="4" height="3" fill="none"/>
+    <path d="M 21.8730,15.0000 A 4,4 0 0 1 18.0000,18.0000 L 18.0000,15.0000 Z" fill="#0F172A" fill-opacity="0.14"/>
+  </g>
+
+  <!-- Active fill (8px full pill, Focus Sky #0284C7) -->
+  <g id="bar-active-topleft">
+    <rect x="36" y="10" width="4" height="3" fill="none"/>
+    <path d="M 36.1270,13.0000 A 4,4 0 0 1 40.0000,10.0000 L 40.0000,13.0000 Z" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-top">
+    <rect x="40" y="10" width="4" height="3" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-topright">
+    <rect x="44" y="10" width="4" height="3" fill="none"/>
+    <path d="M 44.0000,10.0000 A 4,4 0 0 1 47.8730,13.0000 L 44.0000,13.0000 Z" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-left">
+    <rect x="36" y="13" width="4" height="2" fill="none"/>
+    <path d="M 36.1270,13.0000 A 4,4 0 0 0 36.1270,15.0000 L 40.0000,15.0000 L 40.0000,13.0000 Z" fill="#0284C7"/>
+  </g>
+  <rect id="bar-active-center" x="40" y="13" width="4" height="2" fill="#0284C7"/>
+  <g id="bar-active-right">
+    <rect x="44" y="13" width="4" height="2" fill="none"/>
+    <path d="M 44.0000,13.0000 L 47.8730,13.0000 A 4,4 0 0 1 47.8730,15.0000 L 44.0000,15.0000 Z" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-bottomleft">
+    <rect x="36" y="15" width="4" height="3" fill="none"/>
+    <path d="M 40.0000,18.0000 A 4,4 0 0 1 36.1270,15.0000 L 40.0000,15.0000 Z" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-bottom">
+    <rect x="40" y="15" width="4" height="3" fill="#0284C7"/>
+  </g>
+  <g id="bar-active-bottomright">
+    <rect x="44" y="15" width="4" height="3" fill="none"/>
+    <path d="M 47.8730,15.0000 A 4,4 0 0 1 44.0000,18.0000 L 44.0000,15.0000 Z" fill="#0284C7"/>
+  </g>
+</svg>

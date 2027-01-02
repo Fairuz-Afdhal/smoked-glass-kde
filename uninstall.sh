@@ -56,7 +56,8 @@ fi
 rm -f \
   "$HOME/.config/systemd/user/smoked-glass-sync.path" \
   "$HOME/.config/systemd/user/smoked-glass-sync.service" \
-  "$HOME/.cache/smoked-glass-last-mode"
+  "$HOME/.cache/smoked-glass-last-mode" \
+  "$HOME/.cache/smoked-glass-fetch.queue"
 if [[ "$NO_APPLY" == false ]] && command -v systemctl >/dev/null 2>&1; then
   systemctl --user daemon-reload >/dev/null 2>&1 || true
 fi
@@ -65,6 +66,7 @@ fi
 rm -f \
   "$HOME/.local/bin/smoked-glass-theme" \
   "$HOME/.local/bin/restore-smoked-glass" \
+  "$HOME/.local/bin/smoked-glass-fetch" \
   "$HOME/.local/share/color-schemes/SmokedGlass.colors" \
   "$HOME/.local/share/color-schemes/FrostedGlassLight.colors" \
   "$HOME/.local/share/konsole/SmokedGlass.profile" \

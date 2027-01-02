@@ -1,0 +1,585 @@
+#!/usr/bin/env python3
+"""Randomized ~0.58s Smoked Glass startup animations for Fastfetch in Konsole."""
+
+import argparse
+import concurrent.futures
+import json
+import math
+import os
+import random
+import re
+import select
+import shutil
+import signal
+import subprocess
+import sys
+import termios
+import time
+from pathlib import Path
+
+STYLES = (
+    "spin-3d",
+    "frost-resolve",
+    "glass-shimmer",
+    "split-curtain",
+    "vertical-iris",
+)
+
+FRAMES = 20
+FRAME_DURATION = 0.029  # ~34 FPS, ~0.58s total
+LOGO_ROWS = 22
+INFO_COL = 60  # 1-indexed terminal column matching default fastfetch layout
+QUEUE_FILE = Path.home() / ".cache" / "smoked-glass-fetch.queue"
+
+ANSI_RE = re.compile(r"\x1b\[[0-9;?]*[A-Za-z]")
+FROST_DIM = "\x1b[38;2;51;65;85m"
+FROST_MID = "\x1b[38;2;56;189;248m"
+FROST_BRIGHT = "\x1b[1;38;2;125;211;252m"
+SPECULAR_SKY = "\x1b[38;2;56;189;248m"
+SPECULAR_CYAN = "\x1b[1;38;2;125;211;252m"
+SPECULAR_WHITE = "\x1b[1;38;2;248;250;252m"
+
+
+def ease_out_quad(t: float) -> float:
+    return 1.0 - (1.0 - t) ** 2
+
+
+def ease_in_out(t: float) -> float:
+    return t * t * (3.0 - 2.0 * t)
+
+
+def fetch_logo_frame(angle: float, tilt: float = 0.0) -> list[str]:
+    if angle == 0.0 and tilt == 0.0:
+        cmd = ["fastfetch", "--pipe", "false", "-s", "none"]
+    else:
+        cmd = [
+            "fastfetch",
+            "--pipe",
+            "false",
+            "--logo-type",
+            "spin",
+            "--logo-spin-angle",
+            f"{angle:.1f}",
+            "--logo-spin-tilt",
+            f"{tilt:.1f}",
+            "-s",
+            "none",
+        ]
+    out = subprocess.check_output(cmd, stderr=subprocess.DEVNULL).decode("utf-8", errors="replace")
+    lines = out.split("\n")
+    if lines and lines[-1] == "":
+        lines = lines[:-1]
+    if len(lines) > LOGO_ROWS:
+        start = (len(lines) - LOGO_ROWS) // 2
+        lines = lines[start : start + LOGO_ROWS]
+    elif len(lines) < LOGO_ROWS:
+        lines = lines + [""] * (LOGO_ROWS - len(lines))
+    return lines
+
+
+def parse_ansi_cells(line: str) -> list[tuple[str, str]]:
+    """Split a line into (visible_char, active_sgr_prefix) tuples."""
+    cells: list[tuple[str, str]] = []
+    sgr = ""
+    pos = 0
+    for match in ANSI_RE.finditer(line):
+        start, end = match.span()
+        if start > pos:
+            for ch in line[pos:start]:
+                cells.append((ch, sgr))
+        seq = match.group(0)
+        if seq.endswith("m"):
+            if seq in ("\x1b[m", "\x1b[0m"):
+                sgr = ""
+            else:
+                sgr += seq
+        pos = end
+    if pos < len(line):
+        for ch in line[pos:]:
+            cells.append((ch, sgr))
+    return cells
+
+
+def cells_to_ansi(cells: list[tuple[str, str]]) -> str:
+    out: list[str] = []
+    prev_sgr = None
+    for ch, sgr in cells:
+        if sgr != prev_sgr:
+            out.append("\x1b[0m" + sgr)
+            prev_sgr = sgr
+        out.append(ch)
+    return "".join(out)
+
+
+def tint_cells(cells: list[tuple[str, str]], color: str) -> str:
+    out: list[str] = []
+    for ch, _ in cells:
+        if ch == " ":
+            out.append(" ")
+        else:
+            out.append(color + ch)
+    return "".join(out)
+
+
+def render_row_pair(
+    logo_lines: list[str],
+    info_lines: list[str],
+    visible_rows: set[int] | None,
+    first: bool,
+    info_col: int = INFO_COL,
+) -> str:
+    parts = ["\x1b[?2026h"]
+    if not first:
+        parts.append(f"\x1b[{LOGO_ROWS}A\r")
+    for row in range(LOGO_ROWS):
+        logo = logo_lines[row] if row < len(logo_lines) else ""
+        show_info = row < len(info_lines) and (visible_rows is None or row in visible_rows)
+        if show_info:
+            info = info_lines[row]
+            parts.append(f"\r\x1b[2K{logo}\x1b[0m\x1b[{info_col}G{info}\x1b[0m\n")
+        else:
+            parts.append(f"\r\x1b[2K{logo}\x1b[0m\n")
+    parts.append("\x1b[?2026l")
+    return "".join(parts)
+
+
+def build_spin_3d_frames(info_lines: list[str]) -> tuple[list[str], str]:
+    go_right = random.choice((True, False))
+    start_angle, end_angle = (180.0, 360.0) if go_right else (180.0, 0.0)
+    start_tilt = 10.0
+
+    params: list[tuple[float, float]] = []
+    for i in range(FRAMES):
+        t = i / (FRAMES - 1)
+        eased = ease_out_quad(t)
+        if i == FRAMES - 1:
+            params.append((0.0, 0.0))
+        else:
+            ang = round((start_angle + (end_angle - start_angle) * eased) % 360.0, 1)
+            tilt = round(start_tilt * (1.0 - eased), 1)
+            params.append((ang, tilt))
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        logos = list(pool.map(lambda p: fetch_logo_frame(p[0], p[1]), params))
+
+    n_info = len(info_lines)
+    cascade_frames = max(1, int(FRAMES * 0.85))
+    frames: list[str] = []
+    for i, logo in enumerate(logos):
+        if i == FRAMES - 1:
+            vis = None
+        else:
+            count = min(n_info, math.ceil(n_info * (i + 1) / cascade_frames))
+            vis = set(range(count))
+        frames.append(render_row_pair(logo, info_lines, vis, first=(i == 0)))
+
+    final_frame = render_row_pair(logos[-1], info_lines, None, first=False)
+    return frames, final_frame
+
+
+def build_frost_resolve_frames(flat_logo: list[str], info_lines: list[str]) -> tuple[list[str], str]:
+    logo_cells = [parse_ansi_cells(l) for l in flat_logo]
+    info_cells = [parse_ansi_cells(l) for l in info_lines]
+    max_info_w = max((len(c) for c in info_cells), default=1)
+    total_cols = float(INFO_COL + max_info_w)
+    glyphs_dim = ("░", "·", "░", "∶")
+    glyphs_mid = ("▒", "▓", "░")
+
+    def cell_threshold(row: int, col: int) -> float:
+        h = ((row * 73 + col * 199) ^ (row * 17)) % 100
+        jitter = (h / 100.0) * 0.28
+        return 0.14 + (col / total_cols) * 0.48 + (row / LOGO_ROWS) * 0.14 + jitter
+
+    frames: list[str] = []
+    for i in range(FRAMES):
+        if i == FRAMES - 1:
+            frames.append(render_row_pair(flat_logo, info_lines, None, first=(i == 0)))
+            continue
+
+        # Hold frosted silhouette for first 3 frames, then wave-unblur cleanly
+        if i < 3:
+            progress = 0.05 * i
+        else:
+            progress = 0.12 + ease_in_out((i - 2) / (FRAMES - 3)) * 0.98
+
+        frame_logo: list[str] = []
+        frame_info: list[str] = []
+
+        for row in range(LOGO_ROWS):
+            l_out: list[str] = []
+            prev_sgr = None
+            for col, (ch, sgr) in enumerate(logo_cells[row]):
+                if ch == " ":
+                    l_out.append(" ")
+                    continue
+                thr = cell_threshold(row, col)
+                if progress >= thr:
+                    if sgr != prev_sgr:
+                        l_out.append("\x1b[0m" + sgr)
+                        prev_sgr = sgr
+                    l_out.append(ch)
+                elif progress >= thr - 0.18:
+                    l_out.append(FROST_BRIGHT + glyphs_mid[(row + col + i) % 3])
+                    prev_sgr = None
+                else:
+                    l_out.append(FROST_DIM + glyphs_dim[(row + col + (i // 2)) % 4])
+                    prev_sgr = None
+            frame_logo.append("".join(l_out))
+
+            if row < len(info_cells):
+                i_out: list[str] = []
+                prev_sgr = None
+                for col, (ch, sgr) in enumerate(info_cells[row]):
+                    if ch == " ":
+                        i_out.append(" ")
+                        continue
+                    thr = cell_threshold(row, INFO_COL - 1 + col)
+                    if progress >= thr:
+                        if sgr != prev_sgr:
+                            i_out.append("\x1b[0m" + sgr)
+                            prev_sgr = sgr
+                        i_out.append(ch)
+                    elif progress >= thr - 0.18:
+                        i_out.append(FROST_MID + glyphs_mid[(row + col + i) % 3])
+                        prev_sgr = None
+                    else:
+                        i_out.append(FROST_DIM + glyphs_dim[(row + col + (i // 2)) % 4])
+                        prev_sgr = None
+                frame_info.append("".join(i_out))
+
+        frames.append(render_row_pair(frame_logo, frame_info, None, first=(i == 0)))
+
+    final_frame = render_row_pair(flat_logo, info_lines, None, first=False)
+    return frames, final_frame
+
+
+def build_glass_shimmer_frames(flat_logo: list[str], info_lines: list[str]) -> tuple[list[str], str]:
+    logo_cells = [parse_ansi_cells(l) for l in flat_logo]
+    info_cells = [parse_ansi_cells(l) for l in info_lines]
+    max_info_w = max((len(c) for c in info_cells), default=0)
+    max_d = (INFO_COL + max_info_w) * 0.45 + LOGO_ROWS * 1.45
+
+    frames: list[str] = []
+    for i in range(FRAMES):
+        if i == FRAMES - 1:
+            frames.append(render_row_pair(flat_logo, info_lines, None, first=(i == 0)))
+            continue
+
+        t = i / (FRAMES - 1)
+        frontier = -2.0 + ease_in_out(t) * (max_d + 14.0)
+        frame_logo: list[str] = []
+        frame_info: list[str] = []
+
+        for row in range(LOGO_ROWS):
+            l_out: list[str] = []
+            prev_sgr = None
+            for col, (ch, sgr) in enumerate(logo_cells[row]):
+                d = col * 0.45 + row * 1.45
+                if d > frontier:
+                    l_out.append(" ")
+                    prev_sgr = None
+                elif ch == " ":
+                    l_out.append(" ")
+                elif d >= frontier - 4.0:
+                    l_out.append(SPECULAR_WHITE + ch)
+                    prev_sgr = None
+                elif d >= frontier - 9.0:
+                    l_out.append(SPECULAR_CYAN + ch)
+                    prev_sgr = None
+                elif d >= frontier - 12.0:
+                    l_out.append(SPECULAR_SKY + ch)
+                    prev_sgr = None
+                else:
+                    if sgr != prev_sgr:
+                        l_out.append("\x1b[0m" + sgr)
+                        prev_sgr = sgr
+                    l_out.append(ch)
+            frame_logo.append("".join(l_out))
+
+            if row < len(info_cells):
+                i_out: list[str] = []
+                prev_sgr = None
+                for col, (ch, sgr) in enumerate(info_cells[row]):
+                    d = (INFO_COL - 1 + col) * 0.45 + row * 1.45
+                    if d > frontier:
+                        i_out.append(" ")
+                        prev_sgr = None
+                    elif ch == " ":
+                        i_out.append(" ")
+                    elif d >= frontier - 4.0:
+                        i_out.append(SPECULAR_WHITE + ch)
+                        prev_sgr = None
+                    elif d >= frontier - 9.0:
+                        i_out.append(SPECULAR_CYAN + ch)
+                        prev_sgr = None
+                    elif d >= frontier - 12.0:
+                        i_out.append(SPECULAR_SKY + ch)
+                        prev_sgr = None
+                    else:
+                        if sgr != prev_sgr:
+                            i_out.append("\x1b[0m" + sgr)
+                            prev_sgr = sgr
+                        i_out.append(ch)
+                frame_info.append("".join(i_out))
+
+        frames.append(render_row_pair(frame_logo, frame_info, None, first=(i == 0)))
+
+    final_frame = render_row_pair(flat_logo, info_lines, None, first=False)
+    return frames, final_frame
+
+
+def build_split_curtain_frames(flat_logo: list[str], info_lines: list[str], term_cols: int) -> tuple[list[str], str]:
+    """Logo slides in from the left while the info card slides in from the right."""
+    logo_cells = [parse_ansi_cells(l) for l in flat_logo]
+    info_cells = [parse_ansi_cells(l) for l in info_lines]
+    max_shift_left = 34
+    max_shift_right = min(28, max(8, term_cols - INFO_COL - 44))
+
+    frames: list[str] = []
+    for i in range(FRAMES):
+        if i == FRAMES - 1:
+            frames.append(render_row_pair(flat_logo, info_lines, None, first=(i == 0)))
+            continue
+
+        eased = ease_out_quad(i / (FRAMES - 1))
+        shift_l = int(round(max_shift_left * (1.0 - eased)))
+        shift_r = int(round(max_shift_right * (1.0 - eased)))
+        cur_info_col = INFO_COL + shift_r
+        max_info_vis = max(0, term_cols - cur_info_col)
+
+        frame_logo: list[str] = []
+        frame_info: list[str] = []
+
+        for row in range(LOGO_ROWS):
+            # Clip left-shifted logo cleanly at column 0
+            sliced_logo = logo_cells[row][shift_l:] if shift_l < len(logo_cells[row]) else []
+            frame_logo.append(cells_to_ansi(sliced_logo))
+
+            if row < len(info_cells):
+                sliced_info = info_cells[row][:max_info_vis]
+                if shift_r > 0 and sliced_info:
+                    lead = SPECULAR_CYAN + "▏" + "\x1b[0m"
+                    frame_info.append(lead + cells_to_ansi(sliced_info[1:] if len(sliced_info) > 1 else []))
+                else:
+                    frame_info.append(cells_to_ansi(sliced_info))
+
+        frames.append(render_row_pair(frame_logo, frame_info, None, first=(i == 0), info_col=cur_info_col))
+
+    final_frame = render_row_pair(flat_logo, info_lines, None, first=False)
+    return frames, final_frame
+
+
+def build_vertical_iris_frames(flat_logo: list[str], info_lines: list[str]) -> tuple[list[str], str]:
+    """Expands symmetrically outward from the horizontal center line."""
+    logo_cells = [parse_ansi_cells(l) for l in flat_logo]
+    info_cells = [parse_ansi_cells(l) for l in info_lines]
+    mid = (LOGO_ROWS - 1) / 2.0  # 10.5
+
+    frames: list[str] = []
+    for i in range(FRAMES):
+        if i == FRAMES - 1:
+            frames.append(render_row_pair(flat_logo, info_lines, None, first=(i == 0)))
+            continue
+
+        eased = ease_in_out(i / (FRAMES - 1))
+        half_span = 0.6 + eased * (mid + 0.8)
+
+        frame_logo: list[str] = []
+        frame_info: list[str] = []
+
+        for row in range(LOGO_ROWS):
+            dist = abs(row - mid)
+            if dist <= half_span - 1.2:
+                frame_logo.append(flat_logo[row])
+                frame_info.append(info_lines[row] if row < len(info_lines) else "")
+            elif dist <= half_span:
+                frame_logo.append(tint_cells(logo_cells[row], SPECULAR_CYAN))
+                frame_info.append(
+                    tint_cells(info_cells[row], SPECULAR_WHITE) if row < len(info_cells) else ""
+                )
+            else:
+                frame_logo.append("")
+                frame_info.append("")
+
+        frames.append(render_row_pair(frame_logo, frame_info, None, first=(i == 0)))
+
+    final_frame = render_row_pair(flat_logo, info_lines, None, first=False)
+    return frames, final_frame
+
+
+def choose_style(requested: str | None) -> str:
+    if requested:
+        return requested
+
+    queue: list[str] = []
+    last: str | None = None
+    try:
+        if QUEUE_FILE.is_file():
+            data = json.loads(QUEUE_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict):
+                raw_q = data.get("queue", [])
+                if isinstance(raw_q, list):
+                    queue = [s for s in raw_q if s in STYLES]
+                raw_last = data.get("last")
+                if isinstance(raw_last, str):
+                    last = raw_last
+    except (OSError, ValueError):
+        queue = []
+        last = None
+
+    if not queue:
+        queue = list(STYLES)
+        random.shuffle(queue)
+        if last and len(queue) > 1 and queue[0] == last:
+            queue[0], queue[-1] = queue[-1], queue[0]
+
+    chosen = queue.pop(0)
+
+    try:
+        QUEUE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        QUEUE_FILE.write_text(
+            json.dumps({"queue": queue, "last": chosen}) + "\n",
+            encoding="utf-8",
+        )
+    except OSError:
+        pass
+
+    return chosen
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        prog="smoked-glass-fetch",
+        description="Randomized ~0.58s Smoked Glass Fastfetch startup animation.",
+    )
+    parser.add_argument(
+        "--style",
+        choices=STYLES,
+        help="Run a specific animation style instead of picking from the shuffle-bag.",
+    )
+    parser.add_argument(
+        "--list",
+        action="store_true",
+        help="List available animation styles and exit.",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.list:
+        for name in STYLES:
+            print(name)
+        return 0
+
+    if not sys.stdin.isatty():
+        raw_info = sys.stdin.read()
+    else:
+        raw_info = subprocess.check_output(
+            ["fastfetch", "--pipe", "false", "--logo-type", "none"],
+            stderr=subprocess.DEVNULL,
+        ).decode("utf-8", errors="replace")
+
+    info_lines = raw_info.split("\n")
+    if info_lines and info_lines[-1] == "":
+        info_lines = info_lines[:-1]
+
+    animate = sys.stdout.isatty()
+    term_cols = 120
+    if animate:
+        try:
+            sz = shutil.get_terminal_size((0, 0))
+            term_cols = sz.columns
+            if sz.columns < 100 or sz.lines < LOGO_ROWS + 2:
+                animate = False
+        except OSError:
+            animate = False
+
+    if not animate:
+        flat_logo = fetch_logo_frame(0.0)
+        sys.stdout.write(render_row_pair(flat_logo, info_lines, None, first=True))
+        sys.stdout.flush()
+        return 0
+
+    style = choose_style(args.style)
+
+    if style == "spin-3d":
+        frames, final_frame = build_spin_3d_frames(info_lines)
+    else:
+        flat_logo = fetch_logo_frame(0.0)
+        if style == "frost-resolve":
+            frames, final_frame = build_frost_resolve_frames(flat_logo, info_lines)
+        elif style == "glass-shimmer":
+            frames, final_frame = build_glass_shimmer_frames(flat_logo, info_lines)
+        elif style == "split-curtain":
+            frames, final_frame = build_split_curtain_frames(flat_logo, info_lines, term_cols)
+        else:
+            frames, final_frame = build_vertical_iris_frames(flat_logo, info_lines)
+
+    tty_fd = None
+    old_term = None
+    interrupted = False
+
+    def handle_sigint(_sig, _frame):
+        nonlocal interrupted
+        interrupted = True
+
+    prev_sigint = signal.signal(signal.SIGINT, handle_sigint)
+
+    try:
+        try:
+            tty_fd = os.open("/dev/tty", os.O_RDONLY | os.O_NONBLOCK)
+            old_term = termios.tcgetattr(tty_fd)
+            new_term = termios.tcgetattr(tty_fd)
+            new_term[3] &= ~(termios.ICANON | termios.ECHO)
+            new_term[6][termios.VMIN] = 0
+            new_term[6][termios.VTIME] = 0
+            termios.tcsetattr(tty_fd, termios.TCSANOW, new_term)
+        except OSError:
+            tty_fd = None
+            old_term = None
+
+        sys.stdout.write("\x1b[?25l")
+        sys.stdout.flush()
+
+        for i, frame in enumerate(frames):
+            t_start = time.monotonic()
+            sys.stdout.write(frame)
+            sys.stdout.flush()
+
+            if i == len(frames) - 1 or interrupted:
+                break
+
+            remaining = FRAME_DURATION - (time.monotonic() - t_start)
+            if remaining > 0:
+                if tty_fd is not None:
+                    r, _, _ = select.select([tty_fd], [], [], remaining)
+                    if r:
+                        interrupted = True
+                        break
+                else:
+                    time.sleep(remaining)
+
+        if interrupted:
+            sys.stdout.write(final_frame)
+            sys.stdout.flush()
+    finally:
+        sys.stdout.write("\x1b[?25h")
+        sys.stdout.flush()
+        if tty_fd is not None:
+            if old_term is not None:
+                try:
+                    termios.tcsetattr(tty_fd, termios.TCSANOW, old_term)
+                except OSError:
+                    pass
+            try:
+                os.close(tty_fd)
+            except OSError:
+                pass
+        signal.signal(signal.SIGINT, prev_sigint)
+
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
